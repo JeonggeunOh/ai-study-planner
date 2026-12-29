@@ -345,6 +345,24 @@
   }
 }
 
+/* ── D-7 이내 점멸 강조 ───────────────────────── */
+.dday__hero--soon .dday__hero-count,
+.dday__hero--today .dday__hero-count,
+.dday__item--soon .dday__badge,
+.dday__item--today .dday__badge {
+  animation: dday-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes dday-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @keyframes dday-pop {
   from {
     opacity: 0;
@@ -358,7 +376,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dday__hero,
-  .dday__editor {
+  .dday__editor,
+  .dday__hero-count,
+  .dday__badge {
     animation: none;
   }
   .dday__item {

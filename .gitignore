@@ -1,0 +1,33 @@
+# ── 비밀 파일 ─────────────────────────────────────
+# 실제 비밀번호·API 키가 들어 있는 환경 변수 파일
+.env
+.env.*
+!.env.example
+# 인증서·개인 키
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# ── backend (Spring Boot / Gradle) ────────────────
+backend/build/
+backend/.gradle/
+
+# ── frontend (React / Vite) ───────────────────────
+frontend/node_modules/
+frontend/dist/
+
+# ── IDE 설정 ──────────────────────────────────────
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# ── 운영체제가 만드는 파일 ─────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Claude Code 개인 설정 ─────────────────────────
+.claude/settings.local.json

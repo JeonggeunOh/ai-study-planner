@@ -1,0 +1,371 @@
+.dday {
+  --dday-today: #ec4899;
+  --dday-soon: #f97316;
+  --dday-normal: var(--accent);
+  --dday-past: #9ca3af;
+
+  margin: 40px auto 0;
+  padding: 28px;
+  max-width: 520px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.dday__title {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ── 가장 가까운 시험 ─────────────────────────── */
+.dday__hero {
+  --hero-from: #8b5cf6;
+  --hero-to: #6366f1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 20px 24px;
+  border-radius: 16px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  box-shadow: 0 12px 24px -10px var(--hero-to);
+  animation: dday-pop 0.35s ease-out;
+}
+
+.dday__hero--soon {
+  --hero-from: #fb923c;
+  --hero-to: #ef4444;
+}
+
+.dday__hero--today {
+  --hero-from: #f472b6;
+  --hero-to: #db2777;
+}
+
+.dday__hero-label {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
+.dday__hero-count {
+  font-size: clamp(44px, 13vw, 64px);
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dday__hero-name {
+  font-size: 20px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.dday__hero-date {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.dday__hero-cheer {
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── 빈 상태 ─────────────────────────────────── */
+.dday__empty {
+  padding: 28px 20px;
+  text-align: center;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  color: var(--text);
+}
+
+.dday__empty-icon {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.dday__empty-hint {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ── 나머지 시험 목록 ─────────────────────────── */
+.dday__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dday__item {
+  --item-color: var(--dday-normal);
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--item-color);
+  border-radius: 12px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+}
+
+.dday__item--today {
+  --item-color: var(--dday-today);
+}
+.dday__item--soon {
+  --item-color: var(--dday-soon);
+}
+.dday__item--past {
+  --item-color: var(--dday-past);
+  opacity: 0.6;
+}
+
+.dday__badge {
+  flex: none;
+  min-width: 64px;
+  padding: 4px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--item-color);
+  background: color-mix(in srgb, var(--item-color) 14%, transparent);
+  border-radius: 999px;
+}
+
+.dday__item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dday__item-name {
+  color: var(--text-h);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dday__item-date {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 수정·삭제 버튼 ──────────────────────────── */
+.dday__actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.dday__actions--hero {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.dday__icon-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    background: var(--accent-bg);
+  }
+}
+
+.dday__icon-btn--hero {
+  color: #fff;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* ── 수정 폼 ─────────────────────────────────── */
+.dday__editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--accent-bg);
+  animation: dday-pop 0.2s ease-out;
+}
+
+.dday__editor--hero {
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.dday__editor-name {
+  grid-column: 1 / -1;
+}
+
+.dday__cancel {
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── 추가 폼 ─────────────────────────────────── */
+.dday__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.dday__input {
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+  }
+}
+
+@media (max-width: 480px) {
+  .dday {
+    padding: 20px;
+  }
+
+  .dday__form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dday__input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .dday__editor {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dday__editor .dday__input {
+    grid-column: 1 / -1;
+  }
+}
+
+.dday__add {
+  padding: 10px 20px;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    transform 0.1s;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes dday-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dday__hero,
+  .dday__editor {
+    animation: none;
+  }
+  .dday__item {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

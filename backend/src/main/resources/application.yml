@@ -1,19 +1,22 @@
 spring:
   application:
-    name: backend
+    name: planner
   datasource:
-    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:study_planner}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:planner}
+    username: ${DB_USER:planner}
+    password: ${DB_PASSWORD:planner1234}
     driver-class-name: org.mariadb.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
-    properties:
-      hibernate:
-        format_sql: true
-    show-sql: true
 
-server:
-  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-flash-lite-latest}
